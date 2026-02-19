@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHACK-A-MOLE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-particles" id="bgParticles"></div>
+  <section class="screen" id="startScreen">
+    <div class="start-content">
+      <div class="logo-wrap">
+        <div class="logo-mole">🐾</div>
+        <h1 class="game-title">WHACK<span>-A-</span>MOLE</h1>
+        <p class="tagline">How fast are your reflexes?</p>
+      </div>
+      <div class="difficulty-section">
+        <p class="label">SELECT DIFFICULTY</p>
+        <div class="difficulty-btns">
+          <button class="diff-btn active" data-diff="easy">🌿 Easy</button>
+          <button class="diff-btn" data-diff="medium">🔥 Medium</button>
+          <button class="diff-btn" data-diff="hard">💀 Hard</button>
+        </div>
+      </div>
+      <button class="btn-play" id="startBtn">
+        <span class="btn-inner">PLAY NOW!</span>
+        <div class="btn-shimmer"></div>
+      </button>
+      <div class="hi-score-display">
+        <span>🏆 BEST:</span>
+        <span id="hiScoreStart">0</span>
+      </div>
+    </div>
+  </section>
+  <section class="screen hidden" id="gameScreen">    <header class="hud">
+      <div class="hud-card score-card">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="score">0</span>
+      </div>
+      <div class="hud-center">
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="42"/>
+            <circle class="ring-progress" id="timerRing" cx="50" cy="50" r="42"/>
+          </svg>
+          <span class="timer-text" id="timerText">30</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+      <div class="hud-card streak-card">
+        <span class="hud-label">STREAK</span>
+        <span class="hud-value" id="streak">0</span>
+      </div>
+    </header>
+    <main class="game-field">
+      <div class="mole-grid" id="moleGrid">
+                <div class="hole" data-hole="0">
+          <div class="mole-container">
+            <div class="mole" data-hole="0">
+              <div class="mole-face">
+                <div class="mole-eyes">
+                  <div class="eye left-eye"><div class="pupil"></div></div>
+                  <div class="eye right-eye"><div class="pupil"></div></div>
+                </div>
+                <div class="mole-nose">👃</div>
+                <div class="mole-mouth">~</div>
+                <div class="mole-helmet">⛑️</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="1">
+          <div class="mole-container">
+            <div class="mole" data-hole="1">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🎩</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="2">
+          <div class="mole-container">
+            <div class="mole" data-hole="2">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🌸</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="3">
+          <div class="mole-container">
+            <div class="mole" data-hole="3">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🎓</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="4">
+          <div class="mole-container">
+            <div class="mole golden-mole" data-hole="4">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">✨</div><div class="mole-mouth">★</div><div class="mole-helmet">👑</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="5">
+          <div class="mole-container">
+            <div class="mole" data-hole="5">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🏀</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="6">
+          <div class="mole-container">
+            <div class="mole" data-hole="6">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🎸</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="7">
+          <div class="mole-container">
+            <div class="mole" data-hole="7">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🧢</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+        <div class="hole" data-hole="8">
+          <div class="mole-container">
+            <div class="mole" data-hole="8">
+              <div class="mole-face">
+                <div class="mole-eyes"><div class="eye left-eye"><div class="pupil"></div></div><div class="eye right-eye"><div class="pupil"></div></div></div>
+                <div class="mole-nose">👃</div><div class="mole-mouth">~</div><div class="mole-helmet">🎪</div>
+              </div>
+            </div>
+            <div class="dirt"></div>
+          </div>
+        </div>
+      </div>
+      <div id="popupsContainer"></div>
+    </main>
+    <button class="btn-quit" id="quitBtn">✕ QUIT</button>
+    <div class="combo-banner hidden" id="comboBanner">🔥 COMBO ×<span id="comboCount">2</span></div>
+  </section>
+  <section class="screen hidden" id="gameOverScreen">
+    <div class="over-card">
+      <div class="over-mole-anim">😵</div>
+      <h2 class="over-title">GAME OVER!</h2>
+
+      <div class="scoreboard">
+        <div class="score-row final-score-row">
+          <span class="score-label">FINAL SCORE</span>
+          <span class="score-num" id="finalScore">0</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">MOLES WHACKED</span>
+          <span class="score-num" id="finalHits">0</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">BEST STREAK</span>
+          <span class="score-num" id="finalStreak">0</span>
+        </div>
+        <div class="score-row hi-row">
+          <span class="score-label">🏆 HIGH SCORE</span>
+          <span class="score-num hi-score-num" id="finalHiScore">0</span>
+        </div>
+      </div>
+      <div class="new-record hidden" id="newRecord">
+        <span>🎉 NEW RECORD!</span>
+      </div>
+      <div class="over-btns">
+        <button class="btn-play over-play-btn" id="playAgainBtn">
+          <span class="btn-inner">PLAY AGAIN</span>
+          <div class="btn-shimmer"></div>
+        </button>
+        <button class="btn-menu" id="menuBtn">🏠 MENU</button>
+      </div>
+    </div>
+  </section>
+  <div class="hit-overlay" id="hitOverlay"></div>
+  <script src="scriptt.js"></script>
+</body>
+</html>
